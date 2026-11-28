@@ -17,7 +17,7 @@ async function main() {
   const swpPkrx = await Pool.deploy(swp.target, pkrx.target, "LP SWP-PKRX", "LP-SWP-PKRX");
 
   // wrap ETH and approve all pools
-  await (await weth.deposit({ value: e(sepolia ? "0.1" : "20") })).wait();
+  await (await weth.deposit({ value: e(sepolia ? "0.006" : "20") })).wait();
   for (const p of [ethSwp, ethPkrx, swpPkrx]) {
     for (const t of [weth, swp, pkrx]) {
       await (await t.approve(p.target, ethers.MaxUint256)).wait();
@@ -25,9 +25,9 @@ async function main() {
   }
 
   // prices: 1 ETH = 2,000 SWP = 800,000 PKRX, so 1 SWP = 400 PKRX
-  const ethAmt = sepolia ? "0.05" : "10";
-  const swpEth = sepolia ? "100" : "20000";
-  const pkrEth = sepolia ? "40000" : "8000000";
+  const ethAmt = sepolia ? "0.003" : "10";
+  const swpEth = sepolia ? "6" : "20000";
+  const pkrEth = sepolia ? "2400" : "8000000";
   const swpAmt = sepolia ? "1000" : "20000";
   const pkrSwp = sepolia ? "400000" : "8000000";
 
