@@ -1,9 +1,11 @@
-const { ethers } = require("hardhat");
+const hre = require("hardhat");
+const { ethers, network } = hre;
 const fs = require("fs");
+
+const sepolia = network.name === "sepolia";
 
 async function main() {
   const e = ethers.parseEther;
-  const [deployer] = await ethers.getSigners();
 
   const weth = await (await ethers.getContractFactory("WETH")).deploy();
   const swp = await (await ethers.getContractFactory("SwapToken")).deploy();
@@ -14,22 +16,30 @@ async function main() {
   const ethPkrx = await Pool.deploy(weth.target, pkrx.target, "LP ETH-PKRX", "LP-ETH-PKRX");
   const swpPkrx = await Pool.deploy(swp.target, pkrx.target, "LP SWP-PKRX", "LP-SWP-PKRX");
 
-  // wrap 20 ETH and approve all pools
-  await weth.deposit({ value: e("20") });
+  // wrap ETH and approve all pools
+  await (await weth.deposit({ value: e(sepolia ? "0.1" : "20") })).wait();
   for (const p of [ethSwp, ethPkrx, swpPkrx]) {
-    for (const t of [weth, swp, pkrx]) await t.approve(p.target, ethers.MaxUint256);
+    for (const t of [weth, swp, pkrx]) {
+      await (await t.approve(p.target, ethers.MaxUint256)).wait();
+    }
   }
 
-  // demo prices: 1 ETH = 2,000 SWP = 800,000 PKRX, so 1 SWP = 400 PKRX
-  await ethSwp.addLiquidity(e("10"), e("20000"));
-  await ethPkrx.addLiquidity(e("10"), e("8000000"));
-  await swpPkrx.addLiquidity(e("20000"), e("8000000"));
+  // prices: 1 ETH = 2,000 SWP = 800,000 PKRX, so 1 SWP = 400 PKRX
+  const ethAmt = sepolia ? "0.05" : "10";
+  const swpEth = sepolia ? "100" : "20000";
+  const pkrEth = sepolia ? "40000" : "8000000";
+  const swpAmt = sepolia ? "1000" : "20000";
+  const pkrSwp = sepolia ? "400000" : "8000000";
+
+  await (await ethSwp.addLiquidity(e(ethAmt), e(swpEth))).wait();
+  await (await ethPkrx.addLiquidity(e(ethAmt), e(pkrEth))).wait();
+  await (await swpPkrx.addLiquidity(e(swpAmt), e(pkrSwp))).wait();
 
   const out = {
     WETH: weth.target, SWP: swp.target, PKRX: pkrx.target,
     ETH_SWP: ethSwp.target, ETH_PKRX: ethPkrx.target, SWP_PKRX: swpPkrx.target,
   };
-  fs.writeFileSync("deployments.json", JSON.stringify(out, null, 2));
+  fs.writeFileSync(`deployments.${network.name}.json`, JSON.stringify(out, null, 2));
   console.log("Deployed:", out);
 }
 
