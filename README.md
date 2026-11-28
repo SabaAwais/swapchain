@@ -4,15 +4,15 @@ A simplified decentralized exchange (DEX) inspired by Uniswap. Users can swap to
 
 ## Features
 - MetaMask wallet connection
-- Token swapping with live exchange rate
+- Token swapping with live exchange rate (amounts shown in Rs for PKRX)
 - Liquidity pools (add and remove liquidity)
 - LP rewards from trading fees
 - Transaction history
 
 ## Tokens and Pools
-- ETH (native), SWP (custom ERC-20), USDX (mock stablecoin)
-- Pools: ETH/SWP, ETH/USDX, SWP/USDX
-- Pricing uses the AMM formula `x * y = k` with a small fee paid to liquidity providers.
+- ETH (native), SWP (custom ERC-20), PKRX (mock Pakistani rupee stablecoin, test only)
+- Pools: ETH/SWP, ETH/PKRX, SWP/PKRX
+- Pricing uses the AMM formula `x * y = k` with a 0.3% fee paid to liquidity providers.
 
 ## Tech Stack
 Ethereum, Solidity, Hardhat, OpenZeppelin, React, Ethers.js, MetaMask
@@ -35,7 +35,7 @@ swapchain/
 Requirements: Node 20+, Git, MetaMask.
 
 ```bash
-git clone https://github.com/OWNER/swapchain.git
+git clone https://github.com/SabaAwais/swapchain.git
 cd swapchain
 
 # Contracts
