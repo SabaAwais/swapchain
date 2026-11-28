@@ -35,7 +35,7 @@ swapchain/
 Requirements: Node 20+, Git, MetaMask.
 
 ```bash
-git clone https://github.com/OWNER/swapchain.git
+git clone https://github.com/SabaAwais/swapchain.git
 cd swapchain
 
 # Contracts
