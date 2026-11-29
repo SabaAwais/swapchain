@@ -7,6 +7,9 @@ const sepolia = network.name === "sepolia";
 async function main() {
   const e = ethers.parseEther;
 
+  const [deployer] = await ethers.getSigners();
+  console.log("Deployer:", deployer.address, ethers.formatEther(await ethers.provider.getBalance(deployer.address)), "ETH");
+
   const weth = await (await ethers.getContractFactory("WETH")).deploy();
   const swp = await (await ethers.getContractFactory("SwapToken")).deploy();
   const pkrx = await (await ethers.getContractFactory("PKRX")).deploy();
