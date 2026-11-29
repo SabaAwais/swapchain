@@ -1,0 +1,48 @@
+
+.token-balances {
+  width: 100%;
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 24px;
+  background: #151522;
+  border: 1px solid #292940;
+  border-radius: 16px;
+  color: #ffffff;
+}
+
+.token-balances h2 {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.balance-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.balance-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  background: #1e1e30;
+  border-radius: 12px;
+}
+
+.balance-item span {
+  color: #a5a5bd;
+  font-size: 13px;
+}
+
+.balance-item strong {
+  font-size: 20px;
+  color: #c4b5fd;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .balance-list {
+    grid-template-columns: 1fr;
+  }
+}
