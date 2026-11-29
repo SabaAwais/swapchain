@@ -1,0 +1,42 @@
+
+.app {
+  min-height: 100vh;
+  background: #0b0b14;
+  color: white;
+}
+
+.main-content {
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.welcome-section {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  color: #9b7af5;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.welcome-section h1 {
+  font-size: clamp(36px, 6vw, 62px);
+  margin: 22px 0;
+  line-height: 1.15;
+}
+
+.welcome-section h1 span {
+  background: linear-gradient(90deg, #a78bfa, #6366f1);
+background-clip: text;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  color: #a5a5bd;
+  font-size: 17px;
+  line-height: 1.8;
+}
