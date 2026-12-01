@@ -34,9 +34,9 @@ async function main() {
   const swpAmt = sepolia ? "1000" : "20000";
   const pkrSwp = sepolia ? "400000" : "8000000";
 
-  await (await ethSwp.addLiquidity(e(ethAmt), e(swpEth))).wait();
-  await (await ethPkrx.addLiquidity(e(ethAmt), e(pkrEth))).wait();
-  await (await swpPkrx.addLiquidity(e(swpAmt), e(pkrSwp))).wait();
+  await (await ethSwp.addLiquidity(e(ethAmt), e(swpEth), { gasLimit: 800000 })).wait();
+  await (await ethPkrx.addLiquidity(e(ethAmt), e(pkrEth), { gasLimit: 800000 })).wait();
+  await (await swpPkrx.addLiquidity(e(swpAmt), e(pkrSwp), { gasLimit: 800000 })).wait();
 
   const out = {
     WETH: weth.target, SWP: swp.target, PKRX: pkrx.target,
